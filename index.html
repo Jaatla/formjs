@@ -1,0 +1,131 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pizza rendelés – űrlapfeldolgozás</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+  <div class="container py-4" style="max-width: 900px;">
+    <h1 class="h3 mb-3">🍕 Pizza rendelés</h1>
+    <p class="text-secondary mb-4">
+      Példa feladat: űrlap feldolgozás JavaScriptben (input, select, radio, checkbox, textarea).
+    </p>
+
+    <div class="row g-3">
+      <div class="col-12 col-lg-7">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <form id="orderForm" novalidate>
+              <!-- Név -->
+              <div class="mb-3">
+                <label class="form-label" for="name">Megrendelő neve *</label>
+                <input id="name" name="name" type="text" class="form-control" placeholder="Pl. Kiss Anna" required>
+              </div>
+
+              <!-- Email -->
+              <div class="mb-3">
+                <label class="form-label" for="email">Email *</label>
+                <input id="email" name="email" type="email" class="form-control" placeholder="anna@email.com" required>
+              </div>
+
+              <!-- Pizza típusa -->
+              <div class="mb-3">
+                <label class="form-label" for="pizza">Pizza típusa *</label>
+                <select id="pizza" name="pizza" class="form-select" required>
+                  <option value="" selected disabled>Válassz pizzát…</option>
+                  <option value="Margherita">Margherita</option>
+                  <option value="Sonkás">Sonkás</option>
+                  <option value="Hawaii">Hawaii</option>
+                  <option value="Négysajtos">Négysajtos</option>
+                </select>
+              </div>
+
+              <!-- Méret (radio) -->
+              <fieldset class="mb-3">
+                <legend class="col-form-label pt-0">Méret *</legend>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="size" id="sizeS" value="Kicsi">
+                  <label class="form-check-label" for="sizeS">Kicsi</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="size" id="sizeM" value="Közepes">
+                  <label class="form-check-label" for="sizeM">Közepes</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="size" id="sizeL" value="Nagy">
+                  <label class="form-check-label" for="sizeL">Nagy</label>
+                </div>
+              </fieldset>
+
+              <!-- Extrák (checkbox) -->
+              <fieldset class="mb-3">
+                <legend class="col-form-label pt-0">Extrák (több is választható)</legend>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="extras" id="exCheese" value="Extra sajt">
+                  <label class="form-check-label" for="exCheese">Extra sajt</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="extras" id="exMushroom" value="Gomba">
+                  <label class="form-check-label" for="exMushroom">Gomba</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="extras" id="exOlives" value="Olívabogyó">
+                  <label class="form-check-label" for="exOlives">Olívabogyó</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="extras" id="exSpicy" value="Csípős szósz">
+                  <label class="form-check-label" for="exSpicy">Csípős szósz</label>
+                </div>
+              </fieldset>
+
+              <!-- Darabszám -->
+              <div class="mb-3">
+                <label class="form-label" for="qty">Darabszám *</label>
+                <input id="qty" name="qty" type="number" class="form-control" min="1" max="10" value="1" required>
+              </div>
+
+              <!-- Megjegyzés -->
+              <div class="mb-3">
+                <label class="form-label" for="note">Megjegyzés (opcionális)</label>
+                <textarea id="note" name="note" class="form-control" rows="3"
+                  placeholder="Pl. jól átsütve, csípősen, kaputelefon: 12…"></textarea>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Rendelés leadása</button>
+                <button type="button" id="resetBtn" class="btn btn-outline-secondary">Űrlap törlése</button>
+              </div>
+
+              <div id="errors" class="alert alert-danger mt-3 d-none"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Összefoglaló -->
+      <div class="col-12 col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="h5">Összefoglaló</h2>
+            <div id="summary" class="text-secondary">
+              Add meg a rendelés adatait, majd kattints a <b>Rendelés leadása</b> gombra.
+            </div>
+          </div>
+        </div>
+
+        <div class="small text-secondary mt-3">
+          Tipp: nyisd meg a DevTools Console-t is (F12), és figyeld a logokat.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
